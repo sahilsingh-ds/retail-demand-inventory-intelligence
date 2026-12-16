@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pandas==2.2.3
+numpy==2.2.6
+pyarrow==26.0.1
+lightgbm==4.5.0
+joblib
+pydantic
