@@ -1,6 +1,7 @@
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from model_loader import PROJECT_ROOT, model
 from predictor import predict_next_day, predict_batch
@@ -28,6 +29,16 @@ app = FastAPI(
     title="Retail Demand & Inventory Intelligence API",
     description="One-day-ahead retail demand forecasting using LightGBM.",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"]
 )
 
 FEATURES_DIR = PROJECT_ROOT / "data" / "processed" / "features"
